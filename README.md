@@ -10,6 +10,12 @@ con qué evidencia*. Si el resultado es "funciona", el PoC falló.
 Encima de eso creció **Run**: búsqueda 1:N de una persona dentro de un corpus
 externo grande y sin clasificar (ver [más abajo](#run-búsqueda-1n-en-un-corpus)).
 
+La memoria de diseño completa (invariantes, el porqué de cada decisión,
+hallazgos empíricos y problemas conocidos) está en
+[`docs/HANDOFF.md`](docs/HANDOFF.md). Este repo se reconstruyó a partir de ese
+documento. Donde difieren, manda el código: los puertos pasaron de 1000/8077 a
+**5200/8007**, y los problemas que lista su §12 ya están corregidos.
+
 ---
 
 ## Restricciones
