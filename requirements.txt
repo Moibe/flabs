@@ -1,0 +1,25 @@
+# Dependencias de la CLI (facid). El API vive aparte en api/requirements.txt:
+# la CLI completa se instala y corre sin fastapi ni uvicorn.
+#
+# numpy<2.0 y cython tienen que existir ANTES de compilar insightface
+# (compila extensiones Cython contra la ABI de numpy 1.x). setup.sh los
+# instala primero; en Windows hay que hacerlo a mano, ver README.
+numpy<2.0
+cython
+insightface==0.7.3
+scipy>=1.10,<1.16
+matplotlib>=3.7,<3.11
+
+# Topes que protegen el numpy<2.0 (verificado 2026-12-10, Windows, Python
+# 3.11): sin ellos pip resuelve versiones nuevas que exigen numpy 2 y el
+# import de insightface truena con "compiled against NumPy C-API 0x12".
+#  - opencv-python >=4.12 pide numpy>=2.
+#  - onnx >=1.17 (que insightface importa) jala ml-dtypes 0.5+, que pide numpy 2.
+opencv-python>=4.8,<4.12
+onnx<1.17
+
+# onnxruntime NO va aqui a proposito: `onnxruntime` y `onnxruntime-gpu`
+# exponen el mismo modulo y, si conviven, cual gana depende del orden de
+# instalacion. setup.sh instala el que corresponde (y desinstala el otro):
+#   GPU  -> onnxruntime-gpu>=1.22   (Blackwell / sm_120 exige >=1.22 + CUDA 12.8)
+#   CPU  -> onnxruntime>=1.22

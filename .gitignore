@@ -1,0 +1,40 @@
+# NUNCA versionar imágenes de personas. El consentimiento cubre el
+# experimento, no un repo git perpetuo. Se dejan pasar los .gitkeep (y el
+# README) para que la estructura exista al clonar.
+data/**
+!data/**/
+!data/**/.gitkeep
+!data/README.md
+
+# Las rutas de un manifiesto llevan nombres de archivo reales: mismo problema
+# de privacidad que las fotos. Solo el ejemplo (con nombres inventados) viaja.
+manifests/*
+!manifests/ejemplo.json
+
+# Regenerable desde data/ + manifests/.
+out/*
+!out/.gitkeep
+
+# ~300 MB y licencia no comercial.
+models/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Front
+web/node_modules/
+web/.svelte-kit/
+web/build/
+web/.env
+web/.env.*
+!web/.env.example
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,16 @@
+# Este repo se AUTORA en Windows y se EJECUTA en Linux. Sin esto, un clone con
+# core.autocrlf=true deja setup.sh con CRLF, y Ubuntu responde:
+#   bash: ./setup.sh: /usr/bin/env bash^M: bad interpreter
+* text=auto eol=lf
+
+# Los .bat son la excepcion: cmd.exe los quiere con CRLF.
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.bmp binary
+*.npy binary
+*.onnx binary
+*.sqlite binary
